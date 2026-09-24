@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ওয়েবসাইট বানানোর আগে — দশটি প্রশ্ন</title>
+<meta name="description" content="যেকোনো ওয়েব ডেভেলপারকে করার মতো দশটি প্রশ্ন। কোনো কোম্পানির দাম বা প্যাকেজের কথা নেই।">
+<style>
+/* Relative font files, not base64 — the same files serve the web page and the
+   PDF build, and a page shared over mobile data should not carry 270KB of
+   inlined font it may not need. */
+@font-face{font-family:'BnDoc';src:url('fonts/kalpurush.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:block;
+  unicode-range:U+0980-09FF,U+0964-0965,U+200C-200D,U+25CC;}
+@font-face{font-family:'BnDocAlt';src:url('fonts/noto-bengali.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:block;
+  unicode-range:U+0980-09FF,U+0964-0965,U+200C-200D,U+25CC;}
+
+:root{
+  --ink:#10233a; --ink-2:#3c556f; --muted:#6c8299; --line:#dde5ed;
+  --blue:#14448c; --blue-d:#0d2f63; --teal:#0f7f6c;
+  --wash:#f4f8fc; --wash-2:#eef5f2; --amber:#a4610b;
+  /* Latin first, Bangla falls through — Kalpurush's Latin is not for setting English */
+  --f:"Liberation Sans","Helvetica Neue",Arial,"BnDoc","BnDocAlt",sans-serif;
+  --f-head:"Liberation Serif",Georgia,"BnDoc","BnDocAlt",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--f);color:var(--ink);font-size:16px;line-height:1.6;background:#eef2f6;
+  -webkit-text-size-adjust:100%}
+.bn{font-family:'BnDoc','BnDocAlt',var(--f);line-height:1.85}
+
+.sheet{max-width:820px;margin:0 auto;background:#fff;padding:34px 30px 40px}
+
+/* ── header ── */
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.mark{width:32px;height:32px;border-radius:8px;flex:0 0 auto;background:linear-gradient(135deg,var(--blue),#2f74c6);
+  color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;letter-spacing:-.04em}
+.brand b{font-size:15px;color:var(--blue-d);display:block;line-height:1.2}
+.brand span{font-size:10px;color:var(--muted);letter-spacing:.1em;font-weight:600}
+
+.kicker{font-family:'BnDoc',var(--f);font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.03em}
+h1{font-family:'BnDoc',var(--f-head);font-size:33px;line-height:1.35;color:var(--blue-d);margin:8px 0 4px;font-weight:700}
+.h1-en{font-family:var(--f-head);font-size:17px;color:var(--muted);margin-bottom:14px}
+.rule{height:3px;background:linear-gradient(90deg,var(--blue),#4e86cf 45%,transparent);border-radius:2px;margin:14px 0 20px}
+
+.intro{font-family:'BnDoc',var(--f);font-size:16.5px;line-height:1.85}
+.intro-en{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin-top:8px}
+
+.nofee{margin:18px 0 26px;padding:14px 17px;border-left:4px solid var(--teal);background:var(--wash-2);
+  border-radius:0 10px 10px 0}
+.nofee .bn{font-size:16px;font-weight:700;color:#0c4a3f}
+.nofee .en{font-size:13px;color:#2f6357;margin-top:4px;line-height:1.5}
+
+/* ── the ten ── */
+.q{margin-bottom:15px;padding:15px 18px 15px 56px;position:relative;border:1px solid #e3ecf6;
+  border-radius:11px;background:var(--wash);page-break-inside:avoid;break-inside:avoid}
+.q .n{position:absolute;left:16px;top:15px;width:27px;height:27px;border-radius:50%;background:var(--blue);
+  color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.q .ask{font-family:'BnDoc',var(--f);font-size:17px;font-weight:700;color:var(--blue-d);line-height:1.5}
+.q .ask-en{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.q .why{font-family:'BnDoc',var(--f);font-size:14.5px;color:var(--ink-2);margin-top:8px;line-height:1.75}
+.q .good{font-family:'BnDoc',var(--f);font-size:14px;margin-top:8px;padding:8px 12px;border-radius:8px;
+  background:#fff;border:1px solid #d9e7e2;color:#14584b}
+.q .good b{color:#0c4a3f}
+
+/* ── closing ── */
+.close{margin-top:26px;padding:18px 20px;border-radius:12px;background:linear-gradient(135deg,var(--blue-d),#1d5aa8);
+  color:#fff;page-break-inside:avoid;break-inside:avoid}
+.close .h{font-family:'BnDoc',var(--f);font-size:19px;font-weight:700;line-height:1.5}
+.close .p{font-family:'BnDoc',var(--f);font-size:15px;opacity:.94;margin-top:7px;line-height:1.8}
+
+/* Hidden in print — a PDF telling you to download a PDF is silly. */
+.dl{display:block;margin-top:20px;padding:13px 18px;border:1px solid #cddcee;border-radius:10px;
+  background:var(--wash);color:var(--blue-d);font-family:'BnDoc',var(--f);font-size:15px;
+  font-weight:700;text-decoration:none;text-align:center}
+.dl:hover{background:#e8f1fb}
+@media print{.dl{display:none}}
+
+.foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot b{color:var(--ink-2)}
+
+/* ── phone ── */
+@media(max-width:600px){
+  .sheet{padding:22px 16px 30px}
+  h1{font-size:26px}
+  .q{padding:13px 14px 13px 48px}
+  .q .n{left:12px;top:13px;width:24px;height:24px;font-size:12px}
+  .q .ask{font-size:16px}
+}
+
+/* ── print / PDF ── */
+@page{size:A4;margin:15mm 14mm 14mm}
+@media print{
+  body{background:#fff;font-size:10.2pt}
+  .sheet{max-width:none;margin:0;padding:0}
+  h1{font-size:25pt}
+  .h1-en{font-size:12pt}
+  .intro{font-size:10.6pt}
+  .q{margin-bottom:8px;padding:10px 13px 10px 44px;border-radius:9px}
+  .q .n{left:12px;top:11px;width:22px;height:22px;font-size:9.5pt}
+  .q .ask{font-size:11.5pt}
+  .q .ask-en{font-size:8.4pt}
+  .q .why{font-size:9.6pt;margin-top:5px}
+  .q .good{font-size:9.2pt;margin-top:5px;padding:6px 10px}
+  .nofee{margin:12px 0 16px;padding:11px 14px}
+  .close{margin-top:16px;padding:14px 17px}
+  .foot{margin-top:16px}
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="brand">
+    <div class="mark">FS</div>
+    <div><b>Future Stack Solutions</b><span>DHAKA · BANGLADESH</span></div>
+  </div>
+
+  <div class="kicker">ওয়েবসাইট বানানোর আগে</div>
+  <h1>যেকোনো ডেভেলপারকে<br>করার মতো দশটি প্রশ্ন</h1>
+  <div class="h1-en">Ten questions to ask any web developer</div>
+  <div class="rule"></div>
+
+  <p class="intro">দাম শুনে বোঝা যায় না কে ভালো কাজ করবেন। একই ওয়েবসাইটের জন্য কেউ বলেন ১০ হাজার, কেউ বলেন
+    ৮০ হাজার — আর দুজনেই বলেন “সব কিছু আছে”। পার্থক্যটা দামে নয়, নিচের দশটি প্রশ্নের উত্তরে।</p>
+  <p class="intro-en">A price alone tells you nothing. The difference between a cheap quote and a good one
+    shows up in these ten answers, not in the number.</p>
+
+  <div class="nofee">
+    <div class="bn">এই কাগজে আমাদের কোনো দাম নেই, কোনো প্যাকেজ নেই — ইচ্ছে করেই রাখিনি।</div>
+    <div class="en">No prices, no packages, nothing to buy here. Ask these questions to everyone you are
+      talking to, including us.</div>
+  </div>
+
+  <div class="q"><span class="n">১</span>
+    <div class="ask">ডোমেইন কার নামে রেজিস্টার হবে — আমার, না আপনার?</div>
+    <div class="ask-en">Whose name will the domain be registered in?</div>
+    <div class="why">ডোমেইন ডেভেলপারের নামে থাকলে ওয়েবসাইটটা আসলে ভাড়া নেওয়া। পরে সম্পর্ক খারাপ হলে বা তিনি
+      হারিয়ে গেলে নিজের নামটাই ফেরত পাওয়া যায় না।</div>
+    <div class="good"><b>ভালো উত্তর:</b> “আপনার নামে, আপনার ইমেইল দিয়ে। লগইনটা আপনিই রাখবেন।”</div>
+  </div>
+
+  <div class="q"><span class="n">২</span>
+    <div class="ask">দ্বিতীয় বছর থেকে সব মিলিয়ে বছরে কত দিতে হবে?</div>
+    <div class="ask-en">From year two, what do I pay per year — everything included?</div>
+    <div class="why">প্রথম বছরের দামটাই আসল দাম নয়। হোস্টিং, মেইনটেন্যান্স, “সাপোর্ট ফি” — এগুলো যোগ করলে
+      সস্তা কাজটাই তিন বছরে সবচেয়ে দামি হয়ে যায়। সংখ্যাটা লিখে চাইবেন।</div>
+    <div class="good"><b>ভালো উত্তর:</b> একটা নির্দিষ্ট সংখ্যা, লেখা আকারে। “পরে দেখা যাবে” উত্তর নয়।</div>
+  </div>
+
+  <div class="q"><span class="n">৩</span>
+    <div class="ask">সাইটের সব ফাইল আর পাসওয়ার্ড কি আমি পাব?</div>
+    <div class="ask-en">Do I get all the files and passwords?</div>
+    <div class="why">এটাই সবচেয়ে বেশি এড়িয়ে যাওয়া প্রশ্ন। ফাইল আর পাসওয়ার্ড না পেলে আপনি একজন মানুষের ওপর
+      আটকে গেলেন — ছোট একটা বদলের জন্যও তাঁর মর্জির অপেক্ষা।</div>
+    <div class="good"><b>ভালো উত্তর:</b> “হ্যাঁ, কাজ শেষে সব বুঝিয়ে দেব — লিখিতভাবে।”</div>
+  </div>
+
+  <div class="q"><span class="n">৪</span>
+    <div class="ask">আপনি না থাকলে অন্য কেউ কি কাজটা ধরতে পারবেন?</div>
+    <div class="ask-en">If you are unavailable, can another developer take it over?</div>
+    <div class="why">অদ্ভুত বা নিজের বানানো সিস্টেমে সাইট বানালে পরের ডেভেলপার হাত দিতে চাইবেন না — নতুন করে
+      বানাতে বলবেন। চেনা প্রযুক্তিতে বানানো সাইট যে কেউ চালাতে পারেন।</div>
+    <div class="good"><b>ভালো উত্তর:</b> প্রযুক্তির নাম বলবেন, আর বলবেন কেন সেটা চেনা।</div>
+  </div>
+
+  <div class="q"><span class="n">৫</span>
+    <div class="ask">দাম বা ছবি বদলাতে হলে প্রতিবার টাকা দিতে হবে?</div>
+    <div class="ask-en">Do I pay every time I need a price or a photo changed?</div>
+    <div class="why">দাম বছরে কয়েকবার বদলায়। প্রতিবার ডেভেলপারকে টাকা দিতে হলে বেশিরভাগ মালিক আর বদলানই না —
+      আর ওয়েবসাইটে পুরনো দাম থাকা না থাকার চেয়েও খারাপ।</div>
+    <div class="good"><b>ভালো উত্তর:</b> “আপনি নিজেই বদলাতে পারবেন, দেখিয়ে দেব।”</div>
+  </div>
+
+  <div class="q"><span class="n">৬</span>
+    <div class="ask">আগে বানানো কোন সাইটটা এখন চালু আছে — লিংক দিন।</div>
+    <div class="ask-en">Show me a site you built that is live right now.</div>
+    <div class="why">ছবি বা ডিজাইনের নমুনা নয় — <b>চালু থাকা</b> ঠিকানা। ফোনে খুলে দেখুন। অনেক পোর্টফোলিওতে
+      যে সাইটগুলো দেখানো হয়, সেগুলো আর অনলাইনেই নেই।</div>
+    <div class="good"><b>ভালো উত্তর:</b> সঙ্গে সঙ্গে একটা লিংক, যেটা খোলে।</div>
+  </div>
+
+  <div class="q"><span class="n">৭</span>
+    <div class="ask">ফোনে খুললে কেমন দেখায় — এখনই দেখান।</div>
+    <div class="ask-en">Open it on a phone, now.</div>
+    <div class="why">আপনার রোগী বা ক্রেতার প্রায় সবাই ফোন থেকেই আসবেন। ল্যাপটপে সুন্দর অথচ ফোনে এলোমেলো —
+      এটা খুব সাধারণ, আর দেখেই ধরা যায়।</div>
+    <div class="good"><b>ভালো উত্তর:</b> নিজের ফোন বের করে দেখিয়ে দেবেন, ইতস্তত করবেন না।</div>
+  </div>
+
+  <div class="q"><span class="n">৮</span>
+    <div class="ask">গুগলে আমার নাম লিখে খুঁজলে পাওয়া যাবে কীভাবে?</div>
+    <div class="ask-en">How will people find me when they search my name?</div>
+    <div class="why">সাইট বানানো আর সাইট খুঁজে পাওয়া এক জিনিস নয়। গুগল বিজনেস প্রোফাইল, ঠিকানা-ফোনের তথ্য,
+      পাতার শিরোনাম — এগুলো ঠিক না থাকলে সাইটটা থেকেও কেউ দেখবে না।</div>
+    <div class="good"><b>ভালো উত্তর:</b> গুগল বিজনেস প্রোফাইলের কথা নিজে থেকেই বলবেন।</div>
+  </div>
+
+  <div class="q"><span class="n">৯</span>
+    <div class="ask">কাজ শেষ হতে কতদিন, আর দেরি হলে কী হবে?</div>
+    <div class="ask-en">How long, and what happens if it runs late?</div>
+    <div class="why">“দুই সপ্তাহ” বলে ছয় মাস লাগিয়ে দেওয়া এই কাজে সবচেয়ে বেশি হয়। তারিখটা লিখিতভাবে নিন, আর
+      দেরি হলে কী হবে সেটাও।</div>
+    <div class="good"><b>ভালো উত্তর:</b> একটা তারিখ, আর কী কী পেলে কাজ শুরু হবে তার তালিকা।</div>
+  </div>
+
+  <div class="q"><span class="n">১০</span>
+    <div class="ask">বুঝিয়ে দেওয়ার পর কতদিন সাপোর্ট — তারপর কী?</div>
+    <div class="ask-en">How long is support after handover, and then what?</div>
+    <div class="why">সাইট চালু হওয়ার পরেই আসল সমস্যাগুলো বেরোয়। কতদিন বিনামূল্যে ঠিক করে দেবেন, আর সেই সময়
+      শেষ হলে কীভাবে কাজ হবে — আগেই জেনে নিন।</div>
+    <div class="good"><b>ভালো উত্তর:</b> নির্দিষ্ট দিনসংখ্যা, আর তারপরের ব্যবস্থাটাও পরিষ্কার।</div>
+  </div>
+
+  <div class="close">
+    <div class="h">যিনি দশটিরই ভালো উত্তর দেন, তাঁকেই কাজ দিন।</div>
+    <div class="p">সেটা আমরা না হলেও। এই প্রশ্নগুলো আমাদের জন্য বানানো নয় — আপনার জন্য বানানো, যাতে কম দামে
+      কাজ করিয়ে পরে বেশি খরচ না হয়।<br>
+      আর যাঁদের সঙ্গেই কথা বলছেন, সবাইকেই করুন। আমাদেরও।</div>
+  </div>
+
+  <a class="dl" href="doshti-prosno.pdf" download>⬇ PDF নামিয়ে নিন · Download the PDF</a>
+
+  <div class="foot">
+    <span><b>Future Stack Solutions</b> · Rokibul Islam · 01632-932249</span>
+    <span>চালু কাজ: omegadentalbd.com</span>
+  </div>
+
+</div>
+</body>
+</html>
